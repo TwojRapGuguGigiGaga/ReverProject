@@ -1,0 +1,79 @@
+<div *ngIf="hasCompany; else notCompanyOwner" class="alert alert-success border-0 shadow-sm mt-2">
+    <strong>Firma została zarejestrowana</strong>
+    <div>Nie możesz wysłać kolejnego formularza.</div>
+</div>
+
+<ng-template #notCompanyOwner>
+    <div *ngIf="isFormSended; else formNotSended" class="alert alert-warning border-0 shadow-sm mt-2">
+        <strong>Formularz został wysłany</strong>
+        <div>Obecnie oczekuje na rozpatrzenie przez administratora.</div>
+    </div>
+
+    <ng-template #formNotSended>
+        <section class="card border-0 shadow-sm p-4">
+            <div class="mb-4">
+                <span class="text-uppercase small fw-bold text-primary">Zgłoszenie</span>
+                <h2 class="h4 mt-1 mb-1">Formularz aplikacyjny</h2>
+                <p class="text-secondary mb-0">Podaj dane firmy potrzebne do weryfikacji.</p>
+            </div>
+
+            <form [formGroup]="form" (ngSubmit)="sendForm()">
+                <div class="mb-3">
+                    <label class="form-label">Nazwa firmy</label>
+                    <input type="text" class="form-control" [(ngModel)]="name" name="name" formControlName="name"
+                        placeholder="Nazwa Twojej firmy">
+                    <small class="text-danger"
+                        *ngIf="form.controls.name.invalid && (form.controls.name.touched || form.controls.name.dirty) && form.controls.name.errors?.['required']">Nazwa
+                        jest wymagana</small>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">NIP</label>
+                        <input type="text" class="form-control" [(ngModel)]="nip" name="nip" formControlName="nip"
+                            placeholder="0000000000">
+                        <small class="text-danger d-block"
+                            *ngIf="form.controls.nip.invalid && (form.controls.nip.touched || form.controls.nip.dirty) && form.controls.nip.errors?.['required']">NIP
+                            jest wymagany</small>
+                        <small class="text-danger d-block" *ngIf="form.controls.nip.errors?.['pattern']">NIP może
+                            zawierać tylko cyfry</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">REGON</label>
+                        <input type="text" class="form-control" [(ngModel)]="regon" name="regon" formControlName="regon"
+                            placeholder="000000000">
+                        <small class="text-danger d-block"
+                            *ngIf="form.controls.regon.invalid && (form.controls.regon.touched || form.controls.regon.dirty) && form.controls.regon.errors?.['required']">REGON
+                            jest wymagany</small>
+                        <small class="text-danger d-block" *ngIf="form.controls.regon.errors?.['pattern']">REGON może
+                            zawierać tylko cyfry</small>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <label class="form-label">Telefon</label>
+                        <input type="tel" class="form-control" [(ngModel)]="phone" name="phone" formControlName="phone"
+                            placeholder="123 456 789">
+                        <small class="text-danger d-block"
+                            *ngIf="form.controls.phone.invalid && (form.controls.phone.touched || form.controls.phone.dirty) && form.controls.phone.errors?.['required']">Telefon
+                            jest wymagany</small>
+                        <small class="text-danger d-block" *ngIf="form.controls.phone.errors?.['pattern']">Telefon może
+                            zawierać tylko cyfry</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Adres</label>
+                        <input type="text" class="form-control" [(ngModel)]="adress" name="adress"
+                            formControlName="adress" placeholder="Ulica, numer, miasto">
+                        <small class="text-danger d-block"
+                            *ngIf="form.controls.adress.invalid && (form.controls.adress.touched || form.controls.adress.dirty) && form.controls.adress.errors?.['required']">Adres
+                            jest wymagany</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-4" [disabled]="form.invalid">Wyślij
+                    formularz</button>
+            </form>
+        </section>
+    </ng-template>
+</ng-template>

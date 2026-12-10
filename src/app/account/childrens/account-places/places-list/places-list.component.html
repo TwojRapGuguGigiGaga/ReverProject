@@ -1,0 +1,75 @@
+<!-- <div class="border p-3 d-flex flex-wrap gap-3">
+    <div *ngFor="let place of places" class="border">
+        <h4>Nazwa: {{ place.name }}</h4>
+        <p>Opis: {{ place.description }}</p>
+        <p>Lokalizacja: {{ place.location }}</p>
+        <div *ngFor="let image of place.mainImages">
+            <img src="http://localhost:3000{{image}}" width="200">
+        </div>
+        PRACOWNICY
+        <div *ngFor="let worker of place.workers" class="border m-2">
+            <p>{{ worker.name }}</p>
+            <div *ngFor="let day of worker.schedule; let i = index">
+                <div *ngIf="day.dayOfWeek" class="d-flex gap-2">
+                    <p>{{ weekDays[i] }}</p>
+                    <p>{{ day.startTime }} - {{ day.endTime }}</p>
+                </div>
+            </div>
+        </div>
+        GODZINY OTWARCIA
+        <div *ngFor="let days of place.openHours" class="border m-2">
+            <div *ngFor="let day of days.schedule; let i = index" class="d-flex gap-2">
+                <div *ngIf="day.dayOfWeek" class="d-flex gap-2">
+                    <p>{{ weekDays[i] }}</p>
+                    <p>{{ day.startTime }} - {{ day.endTime }}</p>
+                </div>
+            </div>
+        </div>
+        USLUGI
+        <div *ngFor="let service of place.services" class="d-flex gap-2 m-2">
+            <div class="border p-1">
+                <p>{{ service.name }}</p>
+                <p>{{ service.description }}</p>
+                <p>{{ service.price }}</p>
+                <div *ngFor="let image of service.imagesLinks" class="d-flex gap-1">
+                    <img src="http://localhost:3000{{image}}" width="50">
+                </div>
+            </div>
+        </div>
+        MEDIA SPOLECZNOSCIOWE 
+        <div class="border m-2">
+            <div *ngFor="let social of place.socialMedia">
+                <div *ngIf="social.selected">
+                    <p>{{ social.name }}</p>
+                    <p>{{ social.link }}</p>
+                </div>
+            </div>
+        </div>
+        PORTFOLIO
+        <div class="d-flex border m-2">
+            <div *ngFor="let image of place.portfolioImages">
+                <img src="http://localhost:3000{{image}}" width="50">
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div class="container-fluid px-0 mt-4">
+    <div class="row g-3">
+        <div *ngFor="let place of places" class="col-12 col-md-6">
+            <a href="/account/place/{{place._id}}" class="text-decoration-none">
+                <article class="card border-0 shadow-sm h-100 owner-place-card">
+                    <div class="owner-place-image"
+                        [style.background-image]="'url(http://localhost:3000' + place.mainImages[0] + ')'"></div>
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-uppercase small text-primary fw-bold">Obiekt</span>
+                            <h3 class="h5 mb-0 mt-1">{{ place.name }}</h3>
+                        </div>
+                        <span class="owner-card-arrow" aria-hidden="true">→</span>
+                    </div>
+                </article>
+            </a>
+        </div>
+    </div>
+</div>

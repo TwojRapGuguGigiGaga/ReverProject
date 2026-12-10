@@ -1,0 +1,48 @@
+<h3>Weryfikacja formularzy</h3>
+<div class="d-flex flex-wrap">
+    <div *ngFor="let element of formsToCheck" class="border rounded p-2 m-2">
+        <h6>{{ element._id }}</h6>
+        <p>{{ element.name }}</p>
+        <p>{{ element.nip }}</p>
+        <p>{{ element.regon }}</p>
+        <p>{{ element.phone }}</p>
+        <p>{{ element.adress }}</p>
+        <p>{{ element.userId }}</p>
+        <button type="button" class="btn btn-danger m-2" (click)="formDecline(element)">ODMÓW</button>
+        <button type="button" class="btn btn-success m-2" (click)="formAccept(element)">ZATWIERDŹ</button>
+    </div>
+</div>
+<section>
+    <div class="mb-4">
+        <span class="text-uppercase small fw-bold text-primary">Administracja</span>
+        <h2 class="h3 mb-1">Weryfikacja formularzy</h2>
+        <p class="text-secondary mb-0">Sprawdź dane przed zatwierdzeniem firmy.</p>
+    </div>
+
+    <div class="row g-3">
+        <div *ngFor="let element of formsToCheck" class="col-md-6">
+            <article class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <span class="badge text-bg-warning mb-3">Oczekuje na weryfikację</span>
+                    <h3 class="h5">{{ element.name }}</h3>
+                    <dl class="row small mb-3">
+                        <dt class="col-4 text-secondary">NIP</dt>
+                        <dd class="col-8">{{ element.nip }}</dd>
+                        <dt class="col-4 text-secondary">REGON</dt>
+                        <dd class="col-8">{{ element.regon }}</dd>
+                        <dt class="col-4 text-secondary">Telefon</dt>
+                        <dd class="col-8">{{ element.phone }}</dd>
+                        <dt class="col-4 text-secondary">Adres</dt>
+                        <dd class="col-8">{{ element.adress }}</dd>
+                    </dl>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-danger flex-fill"
+                            (click)="formDecline(element)">Odmów</button>
+                        <button type="button" class="btn btn-success flex-fill"
+                            (click)="formAccept(element)">Zatwierdź</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>

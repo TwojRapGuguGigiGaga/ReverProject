@@ -1,0 +1,68 @@
+<h3>TWOJE REZERWACJE</h3>
+<hr>
+<h5>AKTUALNE</h5>
+<div>
+    <p>OCZEKUJĄCE NA POTWIERDZENIE</p>
+    <div class="d-flex flex-wrap gap-4">
+        <div *ngIf="pendingBookings.length > 0; else notPendBook">
+            <div *ngFor="let book of pendingBookings" class="border rounded p-2">
+                <p>Usluga: {{ book.serviceName }}</p>
+                <p>Pracownik: {{ book.workerName }}</p>
+                <p>Data: {{ book.date }}</p>
+                <p>Godzina rozpoczecia: {{ book.startTime }}</p>
+                <p>Dlugosc: {{ book.length }}min</p>
+                <p>Status: {{ book.status }}</p>
+            </div>
+        </div>
+        <ng-template #notPendBook>
+            <p>Brak aktualnych rezerwacji</p>
+        </ng-template>
+    </div>
+</div>
+<div>
+    <p>POTWIERDZONE</p>
+    <div class="d-flex flex-wrap gap-4">
+        <div *ngIf="acceptedBookings.length > 0; else notPendBook">
+            <div *ngFor="let book of acceptedBookings" class="border rounded p-2">
+                <p>Usluga: {{ book.serviceName }}</p>
+                <p>Pracownik: {{ book.workerName }}</p>
+                <p>Data: {{ book.date }}</p>
+                <p>Godzina rozpoczecia: {{ book.startTime }}</p>
+                <p>Dlugosc: {{ book.length }}min</p>
+                <p>Status: {{ book.status }}</p>
+            </div>
+        </div>
+        <ng-template #notPendBook>
+            <p>Brak aktualnych rezerwacji</p>
+        </ng-template>
+    </div>
+</div>
+
+
+<hr>
+
+<p>ANULOWANE</p>
+<div class="d-flex flex-wrap gap-4">
+    <div *ngFor="let book of canceledBookings" class="border rounded p-2">
+        <p>Usluga: {{ book.serviceName }}</p>
+        <p>Pracownik: {{ book.workerName }}</p>
+        <p>Data: {{ book.date }}</p>
+        <p>Godzina rozpoczecia: {{ book.startTime }}</p>
+        <p>Dlugosc: {{ book.length }}min</p>
+        <p>Status: {{ book.status }}</p>
+    </div>
+</div>
+
+<hr>
+
+<p>ARCHIWUM</p>
+<div class="d-flex flex-wrap gap-4">
+    <div *ngFor="let book of endedBookings" class="border rounded p-2">
+        <p>Usluga: {{ book.serviceName }}</p>
+        <p>Pracownik: {{ book.workerName }}</p>
+        <p>Data: {{ book.date }}</p>
+        <p>Godzina rozpoczecia: {{ book.startTime }}</p>
+        <p>Dlugosc: {{ book.length }}min</p>
+        <p>Status: {{ book.status }}</p>
+    </div>
+</div>

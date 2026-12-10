@@ -1,0 +1,39 @@
+<main class="container">
+    <div class="d-flex bg-dark m-4 p-4 gap-4 rounded account-shell">
+        <aside class="containter account-sidebar">
+            <div class="profile d-flex">
+                <div class="profileIcon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                        class="bi bi-person-circle" viewBox="0 0 16 16">
+                        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                        <path fill-rule="evenodd"
+                            d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+                    </svg>
+                </div>
+                <div class="profileInfo">
+                    <h3 class="h6 mb-1">{{ tokenData.name }}</h3>
+                    <p class="small mb-0 text-white-50">{{ tokenData.email }}</p>
+                </div>
+            </div>
+
+            <hr class="border-light opacity-25">
+
+            <nav aria-label="Nawigacja konta">
+                <ul>
+                    <li><a href="/account/form">Formularz firmy</a></li>
+                    <ng-container *ngIf="tokenData.isCompanyOwner; else notCompanyOwner">
+                        <li><a href="/account/company">Dane firmy</a></li>
+                        <li><a href="/account/places">Moje obiekty</a></li>
+                    </ng-container>
+                    <ng-template #notCompanyOwner>
+                        <li><a href="/account/bookings">Moje rezerwacje</a></li>
+                    </ng-template>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="containter account-content">
+            <router-outlet></router-outlet>
+        </section>
+    </div>
+</main>

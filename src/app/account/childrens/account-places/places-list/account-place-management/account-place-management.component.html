@@ -1,0 +1,90 @@
+<div>
+    <section>
+        <div *ngIf="scheduleSuccess" class="alert alert-success border-0 shadow-sm" role="alert">{{ scheduleSuccess }}
+        </div>
+        <div *ngIf="scheduleError" class="alert alert-danger border-0 shadow-sm" role="alert">{{ scheduleError }}</div>
+
+        <div class="mb-4">
+            <span class="text-uppercase small fw-bold text-primary">Zarządzanie obiektem</span>
+            <h2 class="h3 mb-0">{{ place.name }}</h2>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h3 class="h5 mb-3">Grafik pracy</h3>
+                <div class="mb-3">
+                    <label class="form-label">Data</label>
+                    <input type="date" class="form-control" [(ngModel)]="scheduleDate" (change)="dateChange()"
+                        [min]="date">
+                </div>
+                <div *ngFor="let worker of place.workers; let i = index" class="row g-2 align-items-end mb-2">
+                    <div class="col-md-4"><strong>{{ worker.name }}</strong></div>
+                    <div class="col-md-3"><input type="time" class="form-control"
+                            [(ngModel)]="workersHours[i].startTime"></div>
+                    <div class="col-md-1 text-center d-none d-md-block">–</div>
+                    <div class="col-md-3"><input type="time" class="form-control" [(ngModel)]="workersHours[i].endTime">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary mt-3" (click)="submitSchedule()">Wprowadź do
+                    systemu</button>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h3 class="h5 mb-3">Wizyty do potwierdzenia</h3>
+                <div class="row g-3">
+                    <div *ngFor="let book of pendingBookings" class="col-lg-6">
+                        <article class="card border h-100">
+                            <div class="card-body">
+                                <span class="badge text-bg-warning mb-2">Do potwierdzenia</span>
+                                <p class="mb-1"><strong>Usługa:</strong> {{ book.serviceName }}</p>
+                                <div *ngIf="book.workerName == 'random'; else notRandom" class="mb-3">
+                                    <label class="form-label mb-1">Pracownik</label>
+                                    <select class="form-select mb-2" [(ngModel)]="selectedWorkerId">
+                                        <option *ngFor="let worker of place.workers" [value]="worker._id">{{ worker.name
+                                            }}</option>
+                                    </select>
+                                    <button class="btn btn-secondary btn-sm"
+                                        (click)="upgradeBookWorker(book._id)">Wybierz pracownika</button>
+                                </div>
+                                <ng-template #notRandom>
+                                    <p class="mb-1"><strong>Pracownik:</strong> {{ book.workerName }}</p>
+                                </ng-template>
+                                <p class="mb-1"><strong>Data:</strong> {{ book.date }} · {{ book.startTime }}</p>
+                                <p class="text-secondary mb-3">Czas trwania: {{ book.length }} min</p>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-danger flex-fill"
+                                        (click)="cancelBook(book._id)">Odmów</button>
+                                    <button type="button" class="btn btn-success flex-fill"
+                                        (click)="acceptBook(book._id)">Zatwierdź</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="h5 mb-3">Aktualne wizyty</h3>
+                <div class="row g-3">
+                    <div *ngFor="let book of currentBookings" class="col-lg-6">
+                        <article class="card border h-100">
+                            <div class="card-body">
+                                <span class="badge text-bg-success mb-2">Aktualna</span>
+                                <p class="mb-1"><strong>Usługa:</strong> {{ book.serviceName }}</p>
+                                <p class="mb-1"><strong>Pracownik:</strong> {{ book.workerName }}</p>
+                                <p class="mb-1"><strong>Data:</strong> {{ book.date }} · {{ book.startTime }}</p>
+                                <p class="text-secondary mb-3">Czas trwania: {{ book.length }} min</p>
+                                <button type="button" class="btn btn-primary w-100" (click)="endBook(book._id)">Zakończ
+                                    wizytę</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,462 @@
+body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(circle at top left, rgba(239, 106, 82, 0.12), transparent 28rem),
+        #f6f4ef;
+    color: #1d2a32;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+    --booksy-primary: #ef6a52;
+    --booksy-primary-dark: #d9533d;
+    --booksy-secondary: #315d67;
+    --booksy-dark: #1d2a32;
+    --booksy-cream: #f6f4ef;
+    --booksy-surface: #fffdfa;
+    --booksy-muted: #6c7a80;
+    --booksy-border: #e7e2d8;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--booksy-dark);
+    letter-spacing: -0.02em;
+}
+
+p {
+    color: inherit;
+}
+
+a {
+    color: var(--booksy-secondary);
+}
+
+.text-light {
+    color: #fff !important;
+}
+
+.bg-dark {
+    background: var(--booksy-dark) !important;
+}
+
+.btn {
+    border-radius: 0.75rem;
+    font-weight: 700;
+    padding: 0.7rem 1rem;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--booksy-primary);
+    --bs-btn-border-color: var(--booksy-primary);
+    --bs-btn-hover-bg: var(--booksy-primary-dark);
+    --bs-btn-hover-border-color: var(--booksy-primary-dark);
+    --bs-btn-active-bg: var(--booksy-primary-dark);
+    --bs-btn-active-border-color: var(--booksy-primary-dark);
+    --bs-btn-disabled-bg: #dba99f;
+    --bs-btn-disabled-border-color: #dba99f;
+}
+
+.btn-secondary {
+    --bs-btn-bg: var(--booksy-secondary);
+    --bs-btn-border-color: var(--booksy-secondary);
+}
+
+.btn-success {
+    --bs-btn-bg: #4f7d63;
+    --bs-btn-border-color: #4f7d63;
+}
+
+.btn-danger {
+    --bs-btn-bg: #c95454;
+    --bs-btn-border-color: #c95454;
+}
+
+.form-control,
+.form-select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--booksy-border);
+    border-radius: 0.75rem;
+    background: #fff;
+    color: var(--booksy-dark);
+    padding: 0.65rem 0.85rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--booksy-primary);
+    box-shadow: 0 0 0 0.25rem rgba(239, 106, 82, 0.14);
+    outline: none;
+}
+
+.card,
+.border.rounded,
+.rounded.bg-dark,
+.bg-dark.rounded {
+    border-color: var(--booksy-border) !important;
+}
+
+.card {
+    border-radius: 1.25rem !important;
+    background: var(--booksy-surface);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--booksy-border);
+    color: var(--booksy-dark);
+}
+
+.table th {
+    color: var(--booksy-muted);
+    font-weight: 600;
+    width: 35%;
+}
+
+.shadow-sm {
+    box-shadow: 0 8px 28px rgba(29, 42, 50, 0.08) !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 18px 48px rgba(29, 42, 50, 0.16) !important;
+}
+
+.container,
+.container-fluid {
+    max-width: 1180px;
+}
+
+/* Auth and centered panels */
+app-login .container,
+app-register .container,
+app-account-form .rounded.bg-dark,
+app-account .bg-dark,
+app-admin-panel .bg-dark {
+    border: 1px solid var(--booksy-border);
+}
+
+app-login .bg-dark,
+app-register .bg-dark,
+app-account-form .bg-dark {
+    background: var(--booksy-surface) !important;
+    box-shadow: 0 18px 50px rgba(29, 42, 50, 0.1);
+}
+
+app-login .text-light,
+app-register .text-light,
+app-account-form .text-light {
+    color: var(--booksy-dark) !important;
+}
+
+/* Account and admin sidebar */
+app-account .d-flex.bg-dark,
+app-admin-panel .d-flex.bg-dark {
+    align-items: stretch;
+    max-width: 1180px;
+    min-height: 600px;
+    margin: 2rem auto !important;
+    background: var(--booksy-surface) !important;
+    border-radius: 1.25rem !important;
+    color: var(--booksy-dark);
+}
+
+app-account .d-flex.bg-dark>.containter:first-child,
+app-admin-panel .d-flex.bg-dark>.containter:first-child {
+    min-width: 220px;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    background: var(--booksy-dark);
+    color: #fff;
+}
+
+app-account .d-flex.bg-dark>.containter:last-child,
+app-admin-panel .d-flex.bg-dark>.containter:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+app-account .d-flex.bg-dark>.containter:first-child a,
+app-admin-panel .d-flex.bg-dark>.containter:first-child a {
+    display: block;
+    color: #dbe3e5;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.65rem;
+    text-decoration: none;
+}
+
+app-account .d-flex.bg-dark>.containter:first-child a:hover,
+app-admin-panel .d-flex.bg-dark>.containter:first-child a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+app-account .d-flex.bg-dark ul,
+app-admin-panel .d-flex.bg-dark ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+app-account .profileIcon {
+    color: var(--booksy-primary);
+}
+
+app-account .profileInfo h3,
+app-account .profileInfo p,
+app-admin-panel h3 {
+    color: #fff;
+}
+
+/* Place cards and detail page */
+app-home-places-list .place,
+app-home-places-list .card,
+app-places-list .card {
+    height: 100%;
+}
+
+app-home-places-list .place {
+    background: var(--booksy-surface) !important;
+    color: var(--booksy-dark) !important;
+    border: 1px solid var(--booksy-border);
+    border-radius: 1.15rem !important;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(29, 42, 50, 0.08);
+}
+
+app-home-places-list .place h3 {
+    margin: 0.9rem 0 0.2rem;
+    font-size: 1.15rem;
+}
+
+app-home-places-list .place p {
+    color: var(--booksy-muted);
+}
+
+app-home-place .container.bg-dark {
+    background: var(--booksy-surface) !important;
+    border: 1px solid var(--booksy-border);
+    padding: 1.25rem;
+    box-shadow: 0 18px 50px rgba(29, 42, 50, 0.1);
+}
+
+app-home-place .container img {
+    object-fit: cover;
+}
+
+app-home-place .col-8,
+app-home-place .col-4 {
+    background: transparent;
+}
+
+app-home-place .col-4>div {
+    background: #fff;
+    border: 1px solid var(--booksy-border);
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+app-home-place .col-8>div:not(:last-child) {
+    margin-top: 1.25rem;
+}
+
+/* Booking panel */
+app-home-place .booking-panel-window {
+    position: fixed;
+    width: min(560px, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    background: var(--booksy-surface) !important;
+    border: 1px solid var(--booksy-border);
+    border-radius: 1.25rem !important;
+}
+
+app-booking-panel button {
+    border: 0;
+    border-radius: 0.65rem;
+}
+
+/* Account and admin cards */
+app-account-bookings .border.rounded,
+app-forms-verify .border.rounded,
+app-account-company .border.rounded {
+    background: var(--booksy-surface);
+    border-radius: 1rem !important;
+    box-shadow: 0 8px 24px rgba(29, 42, 50, 0.06);
+}
+
+app-account-bookings .d-flex.flex-wrap>.border.rounded,
+app-forms-verify .d-flex.flex-wrap>.border.rounded {
+    min-width: 220px;
+}
+
+/* Auth and centered panels */
+.auth-card {
+    border: 1px solid var(--booksy-border) !important;
+    border-radius: 1.35rem !important;
+    background: rgba(255, 253, 250, 0.98);
+}
+
+.auth-icon {
+    display: inline-grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 18px;
+    background: rgba(239, 106, 82, 0.12);
+    color: var(--booksy-primary);
+}
+
+app-account .d-flex.bg-dark .containter,
+app-admin-panel .d-flex.bg-dark .containter {
+    box-sizing: border-box;
+}
+
+app-account .profile {
+    align-items: center;
+    gap: 0.8rem;
+}
+
+app-account .profileIcon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(239, 106, 82, 0.14);
+}
+
+/* 404 Page Styles */
+.not-found-card {
+    max-width: 620px;
+    padding: 4rem 1.5rem;
+    border: 1px solid var(--booksy-border);
+    border-radius: 1.35rem;
+    background: var(--booksy-surface);
+    box-shadow: 0 18px 50px rgba(29, 42, 50, 0.1);
+}
+
+.not-found-code {
+    color: var(--booksy-primary);
+    font-size: clamp(5rem, 18vw, 8rem);
+    font-weight: 900;
+    line-height: 0.85;
+}
+
+/* Place Management Cards */
+.booking-card {
+    border: 1px solid var(--booksy-border) !important;
+}
+
+.booking-card.cancelled {
+    opacity: 0.72;
+}
+
+.company-details dt {
+    color: var(--booksy-muted);
+}
+
+.company-details dd {
+    font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+
+    app-account .d-flex.bg-dark,
+    app-admin-panel .d-flex.bg-dark {
+        flex-direction: column;
+        margin: 1rem !important;
+    }
+
+    app-account .d-flex.bg-dark>.containter:first-child,
+    app-admin-panel .d-flex.bg-dark>.containter:first-child {
+        min-width: 100%;
+    }
+
+    app-home-place .col-8,
+    app-home-place .col-4 {
+        width: 100%;
+    }
+}
+
+/* Navbar styles */
+.rever-navbar {
+    min-height: 68px;
+    background: rgba(29, 42, 50, 0.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 30px rgba(29, 42, 50, 0.12);
+}
+
+.rever-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #fff !important;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+}
+
+.brand-mark {
+    display: inline-grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--booksy-primary);
+    color: #fff;
+    letter-spacing: 0;
+}
+
+.rever-navbar .nav-link {
+    color: #dfe7e8 !important;
+    border-radius: 0.65rem;
+    padding: 0.55rem 0.8rem !important;
+}
+
+.rever-navbar .nav-link:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-register {
+    background: var(--booksy-primary) !important;
+    color: #fff !important;
+}
+
+.nav-register:hover {
+    background: var(--booksy-primary-dark) !important;
+}
+
+@media (max-width: 991.98px) {
+    .rever-navbar .navbar-collapse {
+        margin-top: 0.75rem;
+        padding: 0.75rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.06);
+    }
+}

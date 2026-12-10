@@ -1,0 +1,15 @@
+.booking-panel-content {
+    color: var(--booksy-dark);
+}
+
+.success-icon {
+    display: inline-grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(79, 125, 99, 0.14);
+    color: #4f7d63;
+    font-size: 2rem;
+    font-weight: 800;
+}

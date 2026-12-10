@@ -1,0 +1,137 @@
+.booking-panel-window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+}
+
+.backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    /* Półprzezroczyste tło */
+    z-index: 999;
+}
+
+.place-detail {
+    padding: 1.35rem;
+    border: 1px solid var(--booksy-border);
+    background: var(--booksy-surface);
+    box-shadow: 0 18px 50px rgba(29, 42, 50, 0.1);
+}
+
+.detail-main-image {
+    height: clamp(260px, 42vw, 470px);
+    object-fit: cover;
+}
+
+.detail-section {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--booksy-border);
+}
+
+.section-count {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(239, 106, 82, 0.12);
+    color: var(--booksy-primary);
+    font-weight: 800;
+}
+
+.service-list {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.service-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--booksy-border);
+    border-radius: 0.9rem;
+    background: #fff;
+}
+
+.service-price {
+    color: var(--booksy-primary);
+    white-space: nowrap;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.portfolio-item {
+    height: 130px;
+    overflow: hidden;
+    border-radius: 0.8rem;
+    background: #eee;
+}
+
+.portfolio-item img {
+    object-fit: cover;
+}
+
+.detail-side-card {
+    margin-bottom: 1rem;
+    padding: 1.1rem;
+    border: 1px solid var(--booksy-border);
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.side-label {
+    margin-bottom: 0.75rem;
+    color: var(--booksy-muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.worker-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0;
+}
+
+.worker-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--booksy-primary);
+}
+
+.hours-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+}
+
+@media (max-width: 575.98px) {
+    .place-detail {
+        padding: 0.75rem;
+    }
+
+    .service-row {
+        align-items: flex-start;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

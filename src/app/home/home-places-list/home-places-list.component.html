@@ -1,0 +1,40 @@
+<main class="container py-4 py-lg-5">
+    <section class="places-hero mb-4">
+        <div>
+            <span class="hero-eyebrow">Zarezerwuj usługę w kilka chwil</span>
+            <h1 class="mb-2">Wybierz swój ulubiony obiekt</h1>
+            <p class="mb-0">Odkryj dostępne miejsca i znajdź idealny termin.</p>
+        </div>
+        <div class="hero-accent" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+                <path
+                    d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z" />
+            </svg>
+        </div>
+    </section>
+
+    <div class="row g-4">
+        <div *ngFor="let place of places" class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <a href="place/{{place._id}}" class="text-decoration-none h-100 d-block">
+                <article class="card place-card h-100">
+                    <div class="place-image"
+                        [style.background-image]="'url(http://localhost:3000' + place.mainImages[0] + ')'"></div>
+                    <div class="card-body">
+                        <h2 class="h5 card-title mb-1">{{ place.name }}</h2>
+                        <p class="card-location mb-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+                                viewBox="0 0 16 16" class="me-1">
+                                <path
+                                    d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10Zm0-8a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z" />
+                            </svg>
+                            {{ place.location }}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
+                        <span class="rever-card-link">Zobacz dostępność <span aria-hidden="true">→</span></span>
+                    </div>
+                </article>
+            </a>
+        </div>
+    </div>
+</main>

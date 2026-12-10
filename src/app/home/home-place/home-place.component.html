@@ -1,0 +1,73 @@
+<main class="container mt-4 mb-5">
+    <article class="place-detail rounded">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="detail-heading">
+                    <span class="text-uppercase small fw-bold text-primary">Obiekt</span>
+                    <h1 class="h2 mt-1 mb-3">{{ place.name }}</h1>
+                </div>
+
+                <img src="http://localhost:3000{{place.mainImages[0]}}" class="detail-main-image w-100 rounded"
+                    alt="{{ place.name }}">
+
+                <section class="detail-section">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h2 class="h4 mb-0">Usługi</h2>
+                        <span class="section-count">{{ place.services.length || 0 }}</span>
+                    </div>
+                    <div class="service-list">
+                        <div *ngFor="let service of place.services" class="service-row">
+                            <div>
+                                <h3 class="h6 mb-1">{{ service.name }}</h3>
+                                <p class="text-secondary mb-0 small">{{ service.description }}</p>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <strong class="service-price">{{ service.price }} zł</strong>
+                                <button class="btn btn-primary btn-sm" (click)="makeBooking(service._id)">Umów</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="detail-section">
+                    <h2 class="h4 mb-3">Portfolio</h2>
+                    <div class="portfolio-grid">
+                        <div *ngFor="let image of place.portfolioImages" class="portfolio-item">
+                            <img src="http://localhost:3000{{image}}" alt="Zdjęcie z portfolio" class="w-100 h-100">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="detail-section">
+                    <h2 class="h4 mb-3">Opinie</h2>
+                    <p class="text-secondary mb-0">Opinie klientów pojawią się w tej sekcji.</p>
+                </section>
+            </div>
+
+            <aside class="col-lg-4">
+                <div class="detail-side-card">
+                    <p class="side-label">Pracownicy</p>
+                    <div *ngFor="let worker of place.workers" class="worker-row">
+                        <span class="worker-dot"></span>
+                        {{ worker.name }}
+                    </div>
+                </div>
+
+                <div class="detail-side-card">
+                    <p class="side-label">Godziny otwarcia</p>
+                    <div *ngFor="let hours of place.openHours[0].schedule; let i = index" class="hours-row">
+                        <span>{{ weekDays[i] }}</span>
+                        <strong>{{ hours.startTime }} – {{ hours.endTime }}</strong>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </article>
+</main>
+
+<div class="backdrop" *ngIf="isBookingWindowVisibile"></div>
+
+<div class="booking-panel-window bg-dark shadow-lg rounded p-3" *ngIf="isBookingWindowVisibile">
+    <app-booking-panel (panelVisibilityChange)="toggleBookingPanel($event)" [selectedServiceId]="selectedServiceId"
+        [selectedService]="selectedService" [place]="place"></app-booking-panel>
+</div>

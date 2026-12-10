@@ -1,0 +1,48 @@
+<button type="button" class="btn-close shadow-none" aria-label="Zamknij" (click)="closeWindow()"></button>
+
+<section class="booking-panel-content">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <span class="text-uppercase small fw-bold text-primary">Rezerwacja</span>
+            <h2 class="h4 mb-0">{{ selectedService?.name }}</h2>
+        </div>
+    </div>
+
+    <div *ngIf="!optionsSelected; else summary">
+        <div class="mb-3">
+            <label class="form-label">Pracownik</label>
+            <select class="form-select" [(ngModel)]="selectedWorker" (change)="inputChange()">
+                <option [value]="'randomWorker'">Dowolny pracownik</option>
+                <option *ngFor="let worker of place?.workers" [value]="worker._id">{{ worker.name }}</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Data wizyty</label>
+            <input type="date" class="form-control" [min]="date" (change)="inputChange()" [(ngModel)]="inputDate">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Godzina</label>
+            <select class="form-select" [(ngModel)]="selectedHour">
+                <option value="" disabled selected>Wybierz godzinę</option>
+                <option *ngFor="let hours of possibleHours" [value]="hours">{{ hours }}</option>
+            </select>
+        </div>
+
+        <div *ngIf="bookingError" class="alert alert-danger py-2" role="alert">{{ bookingError }}</div>
+
+        <button type="button" class="btn btn-primary w-100" [disabled]="!selectedHour" (click)="confirmAppt()">Potwierdź
+            wizytę</button>
+    </div>
+
+    <ng-template #summary>
+        <div class="booking-success text-center py-3">
+            <span class="success-icon" aria-hidden="true">✓</span>
+            <h3 class="h4 mt-3">Wizyta potwierdzona</h3>
+            <p class="text-secondary mb-1">{{ inputDate }} o {{ selectedHour }}</p>
+            <p class="mb-4">Wszystko gotowe — możesz sprawdzić wizytę na koncie.</p>
+            <a href="/account/bookings" class="btn btn-primary w-100">Przejdź do wizyt</a>
+        </div>
+    </ng-template>
+</section>

@@ -1,0 +1,231 @@
+<div *ngIf="successMessage" class="alert alert-success border-0 shadow-sm" role="alert">{{ successMessage }}</div>
+<div *ngIf="errorMessage && !showAddForm" class="alert alert-danger border-0 shadow-sm" role="alert">{{ errorMessage }}
+</div>
+
+<button type="button" class="btn btn-primary mb-3" (click)="showAddForm = true" [disabled]="isSubmitting">
+    <span class="me-2">Dodaj nowy obiekt</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-down"
+        viewBox="0 0 16 16">
+        <path fill-rule="evenodd"
+            d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1" />
+    </svg>
+</button>
+
+<div *ngIf="showAddForm" class="card border-0 shadow-sm p-4 mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <span class="text-uppercase small fw-bold text-primary">Nowy obiekt</span>
+            <h2 class="h4 mb-0">Dodaj miejsce</h2>
+        </div>
+        <button type="button" class="btn-close" aria-label="Zamknij" (click)="showAddForm = false"></button>
+    </div>
+    <form (ngSubmit)="upload()" novalidate>
+        <div *ngIf="errorMessage" class="alert alert-danger py-2">{{ errorMessage }}</div>
+        <label>Nazwa obiektu</label><br>
+        <input type="text" name="placeName" [(ngModel)]="placeName" [ngModelOptions]="{standalone: true}"><br><br>
+
+        <label>Lokalizacja obiektu</label><br>
+        <input type="text" name="location" [(ngModel)]="location" [ngModelOptions]="{standalone: true}"><br><br>
+
+        <label>Krotki opis</label><br>
+        <input type="text" name="description" [(ngModel)]="description" [ngModelOptions]="{standalone: true}"><br><br>
+
+        <label>Zdjecia glowne</label>
+        <div class="border p-3">
+            <input type="file" (change)="onFileChangeMain($event)">
+            <button type="button" (click)="addMain()">Dodaj</button>
+            <div *ngFor="let image of previewImagesMain; let i = index">
+                <img [src]="image" width="100">
+                <button type="button" (click)="delPrevImgMain(i)">X</button>
+            </div>
+        </div><br>
+
+        <label>Pracownicy</label>
+        <div class="border p-3">
+            <button type="button" (click)="addWorker()">+</button>
+            <ul>
+                <li *ngFor="let worker of workers; let i = index">
+                    <input type="text" name="worker_{{i}}" [(ngModel)]="worker.name"
+                        [ngModelOptions]="{standalone: true}"><br>
+                    <button type="button" (click)="delWorker(i)">X</button>
+                </li>
+            </ul>
+        </div><br>
+
+        <label>Godziny otwarcia</label>
+        <div class="border p-3">
+            <div *ngFor="let x of weekDays; let i = index">
+                {{ x }}
+                <input type="checkbox" name="open_{{i}}" [(ngModel)]="openHours[0].schedule[i].dayOfWeek"
+                    [ngModelOptions]="{standalone: true}">
+                <input type="time" name="open_start_{{i}}" [(ngModel)]="openHours[0].schedule[i].startTime"
+                    [ngModelOptions]="{standalone: true}">
+                -
+                <input type="time" name="open_end_{{i}}" [(ngModel)]="openHours[0].schedule[i].endTime"
+                    [ngModelOptions]="{standalone: true}">
+                <br><br>
+            </div>
+        </div><br>
+
+        <label>Dane biznesu</label>
+        <input type="text" [(ngModel)]="companyName" [ngModelOptions]="{standalone: true}" disabled><br><br>
+
+        <label>Uslugi</label>
+        <div class="border p-3 p-3">
+            <button type="button" (click)="serviceAdd()">+</button><br>
+            <div *ngFor="let service of services; let k = index" class="border p-3">
+                <label>Nazwa</label>
+                <input type="text" name="service_name_{{k}}" [(ngModel)]="services[k].name"
+                    [ngModelOptions]="{standalone: true}"><br>
+
+                <label>Opis</label>
+                <input type="text" name="service_description_{{k}}" [(ngModel)]="services[k].description"
+                    [ngModelOptions]="{standalone: true}"><br>
+
+                <label>Cena</label>
+                <input type="number" name="service_price_{{k}}" [(ngModel)]="services[k].price"
+                    [ngModelOptions]="{standalone: true}"><br>
+
+                <label>Dlugosc trwania(min)</label>
+                <input type="number" name="service_length_{{k}}" [(ngModel)]="services[k].length"
+                    [ngModelOptions]="{standalone: true}"><br>
+
+                <label>Zdjeci uslugi</label>
+                <div class="border p-3">
+                    <input type="file" (change)="onFileChangeService(k, $event)">
+                    <button type="button" (click)="addService(k)">Dodaj</button>
+                    <div *ngFor="let image of previewImagesService[k]; let i = index">
+                        <img [src]="image" width="100">
+                        <button type="button" (click)="delPrevImgService(k, i)">X</button>
+                    </div>
+                </div>
+
+                <button type="button" (click)="serviceDel(k)">X</button>
+            </div>
+        </div><br>
+
+        <label>Social media</label>
+        <div class="border p-3">
+            <div *ngFor="let social of socialMedia; let i = index">
+                <input type="checkbox" name="social_selected_{{i}}" [(ngModel)]="social[1]"
+                    [ngModelOptions]="{standalone: true}">
+                {{ social[0] }}
+                <input type="text" name="social_link_{{i}}" [(ngModel)]="social[2]"
+                    [ngModelOptions]="{standalone: true}">
+            </div>
+        </div><br>
+
+        <label>Zdjecia do portfolio</label>
+        <div class="border p-3">
+            <input type="file" (change)="onFileChangePortfolio($event)">
+            <button type="button" (click)="addPortfolio()">Dodaj</button>
+            <div *ngFor="let image of previewImagesPortfolio; let i = index">
+                <img [src]="image" width="100">
+                <button type="button" (click)="delPrevImgPortfolio(i)">X</button>
+            </div>
+        </div><br><br>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary w-100" [disabled]="isSubmitting">
+                DODAJ OBIEKT
+            </button>
+        </div>
+    </form>
+</div>
+
+<app-places-list></app-places-list>
+
+<!--
+export interface Place {
+  name: string;
+  location: string;
+  description: string;
+  mainImages: File[];
+  workers: {
+    name: string;
+    schedule: {
+      dayOfWeek: number;
+      startTime: string;
+      endTime: string;
+    };
+  }[];
+  openHours: {
+    dayOfWeek: number;
+    startTime: string;
+    endTime: string;
+  };
+  services: {
+    name: string;
+    description: string;
+    price: number;
+    serviceImages: File[];
+  }[];
+  socialMedia: {
+    name: string;
+    selected: boolean;
+    link: string;
+  };
+  portfolioImages: File[];
+}
+
+
+
+
+
+
+
+
+
+
+
+
+    workers: [
+        {
+            name: String,
+            schedule: [
+                {
+                    dayOfWeek: Number,
+                    startTime: String,
+                    endTime: String,
+                }
+            ]
+        }
+    ],
+    openHours: [
+        {
+            dayOfWeek: Number,
+            startTime: String,
+            endtime: String,
+        }
+    ],
+    services: [
+        {
+            name: String,
+            description: String,
+            price: Number,
+            serviceImages: [
+                {
+                    name: String,
+                    data: Buffer,
+                    contentType: String,
+                    uploadedAt: { type: Date, default: Date.now },
+                }
+            ],
+        }
+    ],
+    socialMedia: [
+        {
+            name: String,
+            selected: Boolean,
+            link: String,
+        }
+    ],
+    portfolioImages: [
+        {
+            name: String,
+            data: Buffer,
+            contentType: String,
+            uploadedAt: { type: Date, default: Date.now },
+        }
+    ],
+   -->

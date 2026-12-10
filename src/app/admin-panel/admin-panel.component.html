@@ -1,0 +1,23 @@
+<main class="container">
+    <div class="d-flex bg-dark m-4 p-4 gap-4 rounded admin-shell">
+        <aside class="containter admin-sidebar">
+            <div class="profile mb-2">
+                <span class="text-uppercase small text-white-50">Zarządzanie</span>
+                <h1 class="h4 mt-1 mb-0 text-white">Panel administratora</h1>
+            </div>
+            <hr class="border-light opacity-25">
+            <nav aria-label="Nawigacja administratora">
+                <ul>
+                    <li>
+                        <a href="/admin-panel/forms-verify">
+                            Weryfikacja formularzy
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <section class="containter admin-content">
+            <router-outlet></router-outlet>
+        </section>
+    </div>
+</main>
